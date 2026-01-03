@@ -6,7 +6,7 @@ export interface Appointment {
   doctor_id: number;
   doctor_name: string;
   appointment_type: 'in_person' | 'tele';
-  status: 'scheduled' | 'completed' | 'cancelled' | 'no_show';
+  status: 'scheduled' | 'completed' | 'cancelled' | 'no_show' | 'in_call';
   scheduled_at: string;
   duration_minutes: number;
   branch_id?: number;
@@ -14,6 +14,7 @@ export interface Appointment {
   notes?: string;
   created_at: string;
   updated_at: string;
+  tele_session_status?: 'started' | 'not_started' | 'ended' | null;
 }
 
 export interface AppointmentsListResponse {
@@ -24,6 +25,12 @@ export interface AppointmentsListResponse {
 }
 
 export interface AppointmentDetailResponse extends Appointment {}
+
+export interface JoinConsultationResponse {
+  join_url: string | null;
+  meeting_id: string;
+  expires_at: string;
+}
 
 export const appointmentsApi = {
   // Get patient's appointments
@@ -59,6 +66,20 @@ export const appointmentsApi = {
       return response.data;
     } catch (error) {
       console.error(`Error fetching appointment ${appointmentId}:`, error);
+      throw error;
+    }
+  },
+
+  // Join a tele-consultation session
+  joinTeleConsultation: async (appointmentId: number): Promise<JoinConsultationResponse> => {
+    try {
+      const response = await apiClient.post<JoinConsultationResponse>(
+        `/tele-consult/join/${appointmentId}`,
+        {}
+      );
+      return response.data;
+    } catch (error) {
+      console.error(`Error joining tele-consultation for appointment ${appointmentId}:`, error);
       throw error;
     }
   },

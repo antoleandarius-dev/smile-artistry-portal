@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { appointmentsApi, type Appointment } from '../api/appointments';
+import { JoinConsultationButton } from '../components/JoinConsultationButton';
 import '../styles/appointments.css';
 
 export const AppointmentDetailPage: React.FC = () => {
@@ -149,10 +150,34 @@ export const AppointmentDetailPage: React.FC = () => {
                   <div className="info-content">
                     <p className="info-title">Tele-consult Scheduled</p>
                     <p className="info-subtitle">
-                      You'll be able to join the consultation at the scheduled time.
+                      {appointment.tele_session_status === 'started'
+                        ? 'The consultation is in progress. Click below to join.'
+                        : appointment.tele_session_status === 'ended'
+                        ? 'The consultation has ended.'
+                        : "You'll be able to join the consultation at the scheduled time."}
                     </p>
                   </div>
                 </div>
+
+                {/* Show join button only if session is started and appointment is not completed/cancelled */}
+                {appointment.tele_session_status === 'started' &&
+                  appointment.status === 'in_call' && (
+                    <JoinConsultationButton
+                      appointmentId={appointment.id}
+                      className="tele-join-button"
+                    />
+                  )}
+
+                {/* Show status indicators for non-joinable states */}
+                {appointment.tele_session_status !== 'started' && (
+                  <div className="tele-status-note">
+                    {appointment.tele_session_status === 'ended' ? (
+                      <p>⏱️ This consultation has ended</p>
+                    ) : (
+                      <p>⏳ Waiting for the consultation to start...</p>
+                    )}
+                  </div>
+                )}
               </div>
             )}
 

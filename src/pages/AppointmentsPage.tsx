@@ -140,9 +140,15 @@ export const AppointmentsPage: React.FC = () => {
                   )}
 
                   {appointment.appointment_type === 'tele' && (
-                    <div className="tele-consult-indicator">
+                    <div className={`tele-consult-indicator ${
+                      appointment.tele_session_status === 'started' ? 'active' : ''
+                    }`}>
                       <span className="indicator-icon">📞</span>
-                      <span>Tele-consult scheduled</span>
+                      <span>
+                        {appointment.tele_session_status === 'started'
+                          ? '🟢 Consultation in progress - Tap to join'
+                          : 'Tele-consult scheduled'}
+                      </span>
                     </div>
                   )}
                 </div>

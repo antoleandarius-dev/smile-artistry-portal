@@ -246,6 +246,16 @@
   color: #1976d2;
   font-size: 0.9rem;
   font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+/* Active consultation (in progress) */
+.tele-consult-indicator.active {
+  background-color: #c8e6c9;
+  color: #2e7d32;
+  border-left: 4px solid #2e7d32;
+  padding-left: calc(0.75rem - 4px);
+  font-weight: 600;
 }
 
 .indicator-icon {
@@ -390,6 +400,9 @@
 .tele-section {
   background-color: #e3f2fd;
   padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
 .tele-consult-info {
@@ -418,6 +431,25 @@
   font-size: 0.9rem;
   color: #1565c0;
   margin: 0.5rem 0 0 0;
+}
+
+/* Join button within tele section */
+.tele-join-button {
+  margin-top: 0.5rem;
+}
+
+/* Status note for non-joinable consultations */
+.tele-status-note {
+  background-color: rgba(25, 118, 210, 0.1);
+  border-left: 4px solid #1976d2;
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+}
+
+.tele-status-note p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #1565c0;
 }
 
 /* Read-only Note */
