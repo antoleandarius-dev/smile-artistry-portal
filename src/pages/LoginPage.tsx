@@ -28,7 +28,7 @@ export const LoginPage: React.FC = () => {
   const handleAuthMethodChange = (method: 'password' | 'otp') => {
     setAuthMethod(method);
     setError('');
-    setIdentifier('');
+    // Preserve identifier - it's used by both password and OTP methods
     setPassword('');
     setOtpCode('');
     setOtpStep('request');
@@ -113,26 +113,6 @@ export const LoginPage: React.FC = () => {
         <form onSubmit={authMethod === 'password' ? handlePasswordLogin : (otpStep === 'request' ? handleSendLoginOTP : handleVerifyLoginOTP)} className="login-form">
           {error && <div className="error-message">{error}</div>}
 
-          {/* Authentication method tabs */}
-          <div className="login-method-tabs">
-            <button
-              type="button"
-              className={`tab-button ${authMethod === 'password' ? 'active' : ''}`}
-              onClick={() => handleAuthMethodChange('password')}
-              disabled={isLoading || otpSent}
-            >
-              Password
-            </button>
-            <button
-              type="button"
-              className={`tab-button ${authMethod === 'otp' ? 'active' : ''}`}
-              onClick={() => handleAuthMethodChange('otp')}
-              disabled={isLoading}
-            >
-              OTP
-            </button>
-          </div>
-
           {/* Identifier type tabs (email/phone) */}
           <div className="login-method-tabs">
             <button
@@ -193,9 +173,14 @@ export const LoginPage: React.FC = () => {
           {authMethod === 'otp' && (
             <>
               {otpStep === 'request' && (
-                <button type="submit" className="btn-primary" disabled={isLoading || !identifier}>
-                  {isLoading ? 'Sending OTP...' : 'Send OTP'}
-                </button>
+                <>
+                  <button type="submit" className="btn-primary" disabled={isLoading || !identifier}>
+                    {isLoading ? 'Sending OTP...' : 'Send OTP'}
+                  </button>
+                  <div className="auth-method-toggle">
+                    <button type="button" onClick={() => handleAuthMethodChange('password')} disabled={isLoading}>Use Password</button>
+                  </div>
+                </>
               )}
 
               {otpStep === 'verify' && (
@@ -218,6 +203,7 @@ export const LoginPage: React.FC = () => {
                       type="text"
                       inputMode="numeric"
                       maxLength={6}
+                      autoComplete="off"
                       value={otpCode}
                       onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ''))}
                       placeholder="000000"
@@ -239,6 +225,10 @@ export const LoginPage: React.FC = () => {
                   >
                     Send OTP Again
                   </button>
+
+                  <div className="auth-method-toggle">
+                    <button type="button" onClick={() => handleAuthMethodChange('password')} disabled={isLoading}>Use Password</button>
+                  </div>
                 </>
               )}
             </>
@@ -246,9 +236,14 @@ export const LoginPage: React.FC = () => {
 
           {/* Password login submit button */}
           {authMethod === 'password' && (
-            <button type="submit" className="btn-primary" disabled={isLoading || !identifier || !password}>
-              {isLoading ? 'Signing in...' : 'Sign In'}
-            </button>
+            <>
+              <button type="submit" className="btn-primary" disabled={isLoading || !identifier || !password}>
+                {isLoading ? 'Signing in...' : 'Sign In'}
+              </button>
+              <div className="auth-method-toggle">
+                <button type="button" onClick={() => handleAuthMethodChange('otp')} disabled={isLoading}>Use OTP</button>
+              </div>
+            </>
           )}
         </form>
 

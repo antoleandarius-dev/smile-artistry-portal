@@ -18,4 +18,20 @@ apiClient.interceptors.request.use((config) => {
   return config;
 });
 
+// Handle 401 Unauthorized errors
+apiClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      // Clear authentication
+      localStorage.removeItem('access_token');
+      localStorage.removeItem('user');
+      
+      // Redirect to login page
+      window.location.href = '/login';
+    }
+    return Promise.reject(error);
+  }
+);
+
 export default apiClient;

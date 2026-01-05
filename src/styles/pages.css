@@ -212,6 +212,32 @@ body {
   color: var(--gray-500);
 }
 
+.auth-method-toggle {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.auth-method-toggle button {
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  cursor: pointer;
+  text-decoration: underline;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0;
+  transition: var(--transition);
+}
+
+.auth-method-toggle button:hover:not(:disabled) {
+  color: var(--primary-dark);
+}
+
+.auth-method-toggle button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .link {
   color: var(--primary-color);
   text-decoration: none;
